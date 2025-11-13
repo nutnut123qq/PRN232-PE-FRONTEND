@@ -173,7 +173,11 @@ export function MovieList() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {movies.map((movie) => (
-            <Card key={movie.id} className="overflow-hidden">
+            <Card 
+              key={movie.id} 
+              className="overflow-hidden cursor-pointer hover:shadow-lg transition-shadow"
+              onClick={() => router.push(`/movies/${movie.id}/edit`)}
+            >
               {movie.posterUrl ? (
                 <div className="aspect-[2/3] w-full overflow-hidden bg-muted">
                   <img
@@ -202,7 +206,7 @@ export function MovieList() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="flex gap-2">
+                <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                   <Button
                     variant="outline"
                     size="sm"
